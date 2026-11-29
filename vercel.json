@@ -9,6 +9,10 @@
   },
   "rewrites": [
     {
+      "source": "/rss.xml",
+      "destination": "/api/recall?view=rss"
+    },
+    {
       "source": "/moonlight/:region",
       "destination": "/api/clinic?mode=page&region=:region"
     },
