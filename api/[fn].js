@@ -12,11 +12,10 @@ import er from '../lib/er.js';
 import clinic from '../lib/clinic.js';
 import recall from '../lib/recall.js';
 import sitemap from '../lib/sitemap.js';
-import upcheck from '../lib/upcheck.js'; // 임시
 
 const ROUTES = {
   yak, 'drug-page': drugPage, 'region-page': regionPage, 'topic-page': topicPage, 'dur-check': durCheck,
-  'pill-index': pillIndex, pill, er, clinic, recall, sitemap, upcheck,
+  'pill-index': pillIndex, pill, er, clinic, recall, sitemap,
   ping: (req, res) => { res.statusCode = 200; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.end('{"ok":true}'); },
 };
 
