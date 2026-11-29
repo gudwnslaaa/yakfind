@@ -149,6 +149,7 @@ select.sel{height:44px;border:1px solid var(--line);border-radius:12px;padding:0
 @media(max-width:600px){.brand h1{font-size:25px;white-space:nowrap}.brand .sign{width:44px;height:44px;font-size:26px}.search input{min-width:0;height:54px;font-size:17px}.btn.main{height:54px;padding:0 16px}.camlink{width:54px;height:54px}.area{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.area .btn{grid-column:1/-1}.pill{width:64px;height:64px}}
 </style>
 <script>try{if(localStorage.getItem('yak_big')==='1')document.documentElement.classList.add('big')}catch(e){}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"이 약, 어디 있지?","alternateName":"약 어디 있지","url":"https://yakfind.vercel.app/","inLanguage":"ko-KR","description":"같은 성분 약 찾기, 지금 문 연 약국·응급실·달빛어린이병원, 같이 먹어도 되는지 확인까지. 식약처·국립중앙의료원 공공데이터로 만든 무료 서비스예요.","potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://yakfind.vercel.app/?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
 </head>
 <body>
 <header class="band">
@@ -300,7 +301,7 @@ const imgOf = d => { const u = String(d.BIG_PRDT_IMG_URL || d.ITEMIMAGE || '').t
 const thumb = d => { const u = imgOf(d); return `<span class="thumb">${u ? `<img src="${esc(u)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('none');this.remove()">` : ''}</span>`; };
 const isRx = d => /전문/.test(d.SPCLTY_PBLC || '');
 const alive = d => !/취소|취하|폐지/.test(d.CANCEL_NAME || '') && !/수출용/.test(d.ITEM_NAME || '');
-const nameOf = d => clean(pick(d, 'ITEM_NAME', 'ITEMNAME'));
+const nameOf = d => { const n = clean(pick(d, 'ITEM_NAME', 'ITEMNAME')); return n.replace(/\s*\(\s*수출명\s*[:：][^)]*\)|\s*수출명\s*[:：].*$/g, '').trim() || n; };
 const shortName = n => n.replace(/\(.*?\)/g, '').trim();
 
 /* ---------- 최근 검색 ---------- */
