@@ -37,6 +37,6 @@ const body = `
 </ul>
 
 <h2>7. 문의</h2>
-<p>정보 오류나 개인정보 관련 문의는 아래 버튼을 눌러 이메일로 보내 주세요. 각 약국·병원 카드의 <b>‘정보가 틀려요’</b>를 누르면 그 기관 이름이 자동으로 들어가요.</p><p><button class="btn ink" type="button" data-report="문의">이메일로 문의하기</button> <span class="note" id="mailTxt"></span></p><script>document.getElementById("mailTxt").textContent="("+["gudwnsln","naver.com"].join("@")+")"</script>`;
+<p>정보 오류나 개인정보 관련 문의는 아래 버튼을 눌러 이메일로 보내 주세요. 각 약국·병원 카드의 <b>‘정보가 틀려요’</b>를 누르면 그 기관 이름이 자동으로 들어가요.</p><p><button class="btn ink" type="button" data-report="문의">이메일로 문의하기</button> <span class="note" id="mailTxt"></span></p><script>document.getElementById("mailTxt").textContent="("+["gudwnslaaa","naver.com"].join("@")+")"</script>`;
 fs.writeFileSync(new URL('../privacy.html', import.meta.url), page({ title: '개인정보처리방침·이용 안내 | 이 약, 어디 있지?', desc: '이 약, 어디 있지?는 회원가입 없이 쓰는 무료 정보 사이트로, 위치·사진을 저장하지 않아요. 수집하지 않는 정보와 데이터 출처를 안내합니다.', path: '/privacy', body }));
 console.log('ok');
