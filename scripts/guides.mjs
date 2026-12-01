@@ -1,18 +1,46 @@
 // /guide 목록과 글 페이지를 만들어요 (node scripts/build.mjs 로 함께 실행)
 import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { page, esc, crumbLd, itemListLd } from '../lib/_lib.js';
 import { GUIDES } from '../lib/_guides.js';
 
 const SITE = 'https://yakfind.vercel.app';
+// ── 이미지: 직접 그린 SVG만 써요(저작권 걱정 없음) ──
+// 1) 공유 미리보기 이미지(1200×630): 글 제목으로 자동 생성 → guide/og/<slug>.png
+// 2) 본문 그림: 글 데이터의 figs 에 SVG를 넣고, 본문에 {{fig:이름}} 으로 자리 지정
+const xmlEsc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function wrap(t, n) { const out = []; let line = ''; for (const w of t.split(' ')) { if ((line + ' ' + w).trim().length > n && line) { out.push(line); line = w; } else line = (line + ' ' + w).trim(); } if (line) out.push(line); return out; }
+function ogImage(g) {
+  const lines = wrap(g.h1, 15).slice(0, 3);
+  const sub = wrap(g.ogSub || '', 30).slice(0, 1);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#fff8f2"/><rect width="1200" height="18" fill="#d1291f"/>
+<rect x="70" y="70" width="96" height="96" rx="22" fill="#d1291f"/><text x="118" y="140" font-family="Noto Sans CJK KR" font-weight="900" font-size="62" fill="#fff" text-anchor="middle">약</text>
+<text x="190" y="135" font-family="Noto Sans CJK KR" font-weight="700" font-size="40" fill="#5b3a2e">이 약, 어디 있지? · 가이드</text>
+${lines.map((l, i) => `<text x="70" y="${270 + i * 92}" font-family="Noto Sans CJK KR" font-weight="900" font-size="74" fill="#1f1512">${xmlEsc(l)}</text>`).join('')}
+${sub.map(l => `<text x="70" y="${270 + lines.length * 92 + 20}" font-family="Noto Sans CJK KR" font-weight="500" font-size="36" fill="#7a5a4c">${xmlEsc(l)}</text>`).join('')}
+<text x="70" y="585" font-family="Noto Sans CJK KR" font-weight="500" font-size="30" fill="#7a5a4c">공식 자료로 확인 · 마지막 확인 ${g.updated.replace(/-/g, '.')}</text>
+<text x="1130" y="585" font-family="Noto Sans CJK KR" font-weight="700" font-size="30" fill="#d1291f" text-anchor="end">yakfind.vercel.app</text></svg>`;
+  fs.mkdirSync(new URL('../guide/og/', import.meta.url), { recursive: true });
+  const svgPath = new URL(`../guide/og/${g.slug}.svg`, import.meta.url).pathname, pngPath = svgPath.replace(/\.svg$/, '.png');
+  fs.writeFileSync(svgPath, svg);
+  try { execFileSync('rsvg-convert', ['-w', '1200', '-h', '630', '-o', pngPath, svgPath]); fs.unlinkSync(svgPath); return SITE + `/guide/og/${g.slug}.png`; }
+  catch (e) { console.log('  (rsvg-convert 없음: 공유 이미지 건너뜀)'); fs.unlinkSync(svgPath); return undefined; }
+}
+const figHtml = f => `<figure class="fig"><div role="img" aria-label="${esc(f.alt)}">${f.svg}</div>${f.cap ? `<figcaption>${esc(f.cap)}</figcaption>` : ''}</figure>`;
+const withFigs = g => g.body.replace(/\{\{fig:([\w-]+)\}\}/g, (_, k) => g.figs && g.figs[k] ? figHtml(g.figs[k]) : '');
+
 const ymd = d => d.replace(/^(\d{4})-(\d{2})-(\d{2})$/, '$1년 $2월 $3일').replace(/ 0/g, ' ');
 const out = (p, html) => fs.writeFileSync(new URL('../' + p, import.meta.url), html);
 const CSS = `<style>.art h2{margin-top:28px}.art p,.art li{line-height:1.75}.art ul,.art ol{padding-left:22px}.meta{font-size:14px;color:var(--mute);margin:8px 0 0}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tbl{overflow-x:auto}.tbl table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px}.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tbl th{background:var(--paper)}
-.glist{list-style:none;padding:0;margin:0;display:grid;gap:10px}.glist a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none}.glist b{display:block;font-size:17px}.glist small{color:var(--mute)}</style>`;
+.glist{list-style:none;padding:0;margin:0;display:grid;gap:10px}.glist a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none}.glist b{display:block;font-size:17px}.glist small{color:var(--mute)}
+.fig{margin:20px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}.fig svg{display:block;width:100%;height:auto;color:var(--ink)}.fig figcaption{font-size:14px;color:var(--mute);margin-top:8px;text-align:center}</style>`;
 
 for (const g of GUIDES) {
   const path = '/guide/' + g.slug;
   const others = GUIDES.filter(x => x.slug !== g.slug);
+  const og = ogImage(g);
   const body = `${CSS}
 <nav class="crumb"><a href="/">약 검색</a> › <a href="/guide">가이드</a> › ${esc(g.h1)}</nav>
 <article class="art">
@@ -20,7 +48,7 @@ for (const g of GUIDES) {
 <p class="meta">처음 쓴 날 ${ymd(g.date)} · 마지막 확인 ${ymd(g.updated)} · 공식 자료 ${g.sources.length}곳 참고</p>
 <p class="sub" style="font-size:17px;margin-top:12px">${g.lead}</p>
 <div class="tools">${g.tools.map(([t, h], i) => `<a class="btn${i === 0 ? ' red' : ''}" href="${esc(h)}">${esc(t)}</a>`).join('')}</div>
-${g.body}
+${withFigs(g)}
 <h2>자주 묻는 질문</h2>
 ${g.faq.map(([q, a]) => `<details class="sec" style="margin-bottom:8px"><summary><b>${esc(q)}</b></summary><p style="margin:8px 0 0">${esc(a)}</p></details>`).join('')}
 <h2>출처</h2>
@@ -31,12 +59,12 @@ ${g.faq.map(([q, a]) => `<details class="sec" style="margin-bottom:8px"><summary
 ${others.length ? `<h2>다른 가이드</h2><ul class="glist">${others.map(x => `<li><a href="/guide/${x.slug}"><b>${esc(x.h1)}</b><small>${esc(x.desc.slice(0, 70))}…</small></a></li>`).join('')}</ul>` : ''}`;
   const jsonld = [
     { '@context': 'https://schema.org', '@type': 'Article', headline: g.title.slice(0, 110), description: g.desc, datePublished: g.date, dateModified: g.updated, inLanguage: 'ko-KR',
-      mainEntityOfPage: SITE + path, image: SITE + '/og.png', author: { '@type': 'Organization', name: '이 약, 어디 있지?', url: SITE + '/' },
+      mainEntityOfPage: SITE + path, image: og || SITE + '/og.png', author: { '@type': 'Organization', name: '이 약, 어디 있지?', url: SITE + '/' },
       publisher: { '@type': 'Organization', name: '이 약, 어디 있지?', url: SITE + '/' }, citation: g.sources.map(([name, url]) => ({ '@type': 'CreativeWork', name, url })) },
     crumbLd([['홈', '/'], ['가이드', '/guide'], [g.h1, path]]),
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: g.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
   ];
-  out(`guide/${g.slug}.html`, page({ title: `${g.title} | 이 약, 어디 있지?`, desc: g.desc, path, body, jsonld, type: 'article' }));
+  out(`guide/${g.slug}.html`, page({ title: `${g.title} | 이 약, 어디 있지?`, desc: g.desc, path, body, jsonld, type: 'article', image: og }));
   console.log('ok guide/' + g.slug);
 }
 
