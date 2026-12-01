@@ -20,6 +20,6 @@ ${G.map(([t, list]) => `<h2>${esc(t)}</h2><ul class="list">${list.map(([n, q, d]
 </div>
 <div class="box cta"><b>근처에 문 연 약국이 있는지 먼저 확인해 보세요</b><p style="margin:10px 0 0"><a class="btn red" href="/">지금 문 연 약국 찾기</a> <a class="btn" href="/pharmacy">지역별 일요일·공휴일 약국</a></p></div>
 <p class="note">자료: 보건복지부 안전상비의약품 지정(2012), 국무조정실 규제갈등 해결토론회 관련 보도(2026년 11월). 2026년 11월 기준.</p>`;
-fs.writeFileSync(new URL('../convenience.html', import.meta.url), page({ title: '편의점 상비약 11가지 — 약국 문 닫았을 때 살 수 있는 약 | 이 약, 어디 있지?', desc: '편의점에서 살 수 있는 안전상비의약품 11가지(해열진통제·감기약·소화제·파스) 목록과 구매할 때 알아둘 점. 2026년 11월 기준.', path: '/convenience', body,
+fs.writeFileSync(new URL('../convenience.html', import.meta.url), page({ title: '편의점 감기약·해열제 등 상비약 11가지 — 약국 문 닫았을 때 살 수 있는 약 | 이 약, 어디 있지?', desc: '편의점에서 살 수 있는 안전상비의약품 11가지(해열진통제·감기약·소화제·파스) 목록과 구매할 때 알아둘 점. 2026년 11월 기준.', path: '/convenience', body,
   jsonld: { '@context': 'https://schema.org', '@type': 'Article', headline: '편의점 상비약 11가지', dateModified: '2026-11-27', inLanguage: 'ko' } }));
 console.log('ok');

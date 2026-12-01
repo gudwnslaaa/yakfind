@@ -45,7 +45,7 @@ const body = `
 <details class="sec"><summary><b>교차복용은 몇 시간 간격으로 하나요?</b></summary><p>한 가지 해열제를 먹이고 2시간이 지나도 고열이 계속될 때, 다른 계열의 해열제를 2~3시간 간격을 두고 쓸 수 있어요. 같은 해열제는 아세트아미노펜 4~6시간, 이부프로펜·덱시부프로펜 6~8시간 간격을 지켜요.</p></details>
 <details class="sec"><summary><b>부루펜과 맥시부키즈를 번갈아 먹여도 되나요?</b></summary><p>안 돼요. 이부프로펜과 덱시부프로펜은 같은 계열이라 교차복용하지 않아요. 교차할 때는 아세트아미노펜(타이레놀·챔프 등)과 바꿔 써요.</p></details>
 <details class="sec"><summary><b>하루에 몇 번까지 먹일 수 있나요?</b></summary><p>시럽 기준으로 아세트아미노펜은 하루 최대 5회, 이부프로펜·덱시부프로펜은 하루 최대 4회예요.</p></details>
-<details class="sec"><summary><b>몇 도부터 해열제를 먹이나요?</b></summary><p>정책브리핑 안내에 따르면 39℃ 이상으로 열이 나고 아이가 힘들어할 때(3개월 미만은 38℃) 해열제 사용을 고려해요. 열 자체보다 아이 상태를 보고 판단하고, 원인 치료를 위해 진료를 받으세요.</p></details>
+<details class="sec"><summary><b>몇 도부터 해열제를 먹이나요?</b></summary><p>식약처(2025년 12월) 안내에 따르면 해열제를 시작하는 체온 기준이 딱 정해져 있지는 않지만, 아이 평소 체온보다 1℃ 이상 높거나 38℃ 이상이면 아이의 전반적인 상태를 보고 해열제 사용을 검토할 수 있어요. 3개월 미만 아기가 열이 나면 해열제보다 진료가 먼저예요. 열 자체보다 아이 상태를 보고 판단하고, 원인 치료를 위해 진료를 받으세요.</p></details>
 
 <h2>밤·휴일에 도움이 되는 곳</h2>
 <p style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="/moonlight">달빛어린이병원</a><a class="btn" href="/#h-ph">지금 문 연 약국</a><a class="btn" href="/convenience">편의점 상비약</a><a class="btn" href="/er">응급실 남은 병상</a></p>
