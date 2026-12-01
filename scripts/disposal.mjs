@@ -32,6 +32,6 @@ const body = `
   <li class="dur"><b>조제약은 처방받은 사람만</b><small>병원에서 받은 약은 그 사람의 증상과 체질에 맞춘 약이에요. 남았다고 가족에게 주지 마세요.</small></li>
 </ul>
 <p class="note" style="margin-top:20px">자료: 서울시 내 손안에 서울·서울시 환경분야 누리집 폐의약품 배출 안내, 우정사업본부 폐의약품 회수 우편서비스 보도, 데일리팜(2024) 등. 2026년 11월 기준이며 지역마다 다를 수 있어요.</p>`;
-fs.writeFileSync(new URL('../disposal.html', import.meta.url), page({ title: '남은 약 버리는 법·약 보관법 — 폐의약품 수거함·우체통 | 이 약, 어디 있지?', desc: '유효기간 지난 약, 먹다 남은 약은 어디에 어떻게 버릴까? 폐의약품 수거함과 우체통 배출 방법, 알약·물약·연고별 분리 요령, 집에서 약 보관하는 법을 정리했어요.', path: '/disposal', body,
+fs.writeFileSync(new URL('../disposal.html', import.meta.url), page({ title: '폐의약품 수거함 위치·버리는 법 — 알약·물약·우체통 배출 | 이 약, 어디 있지?', desc: '유효기간 지난 약, 먹다 남은 약은 어디에 어떻게 버릴까? 폐의약품 수거함과 우체통 배출 방법, 알약·물약·연고별 분리 요령, 집에서 약 보관하는 법을 정리했어요.', path: '/disposal', body,
   jsonld: { '@context': 'https://schema.org', '@type': 'Article', headline: '남은 약 버리는 법·약 보관법', dateModified: '2026-11-27', inLanguage: 'ko' } }));
 console.log('ok');
