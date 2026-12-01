@@ -9,6 +9,14 @@
   },
   "rewrites": [
     {
+      "source": "/guide",
+      "destination": "/guide/index.html"
+    },
+    {
+      "source": "/guide/:slug",
+      "destination": "/guide/:slug.html"
+    },
+    {
       "source": "/rss.xml",
       "destination": "/api/recall?view=rss"
     },

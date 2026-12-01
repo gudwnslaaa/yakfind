@@ -202,6 +202,7 @@ select.sel{height:44px;border:1px solid var(--line);border-radius:12px;padding:0
       <a href="/fever"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><span class="tx"><b>아이 해열제 교차복용</b><span>먹인 시간 기록·다음 시간</span></span></a>
       <a href="/travel"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="tx"><b>해외용 영문 약 카드</b><span>성분 영어 이름·반입 주의</span></span></a>
       <a href="/disposal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><span class="tx"><b>남은 약 버리는 법</b><span>수거함·우체통·보관법</span></span></a>
+      <a href="/guide"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="tx"><b>약·병원 가이드</b><span>공휴일 약국·아이 응급실·감기약 겹침</span></span></a>
     </nav></div>
   </div>
 </header>
@@ -247,7 +248,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;row.hidden=fa
 if(!sa&&/iphone|ipad|ipod/i.test(navigator.userAgent)){row.hidden=false;btn.onclick=()=>{ios.hidden=!ios.hidden}}
 else btn.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>{});ev=null;row.hidden=true};}</script>
     <p><button class="btn" type="button" data-report="">정보가 틀려요? 알려주기</button><span class="note" style="margin-left:4px">문의: <a href="#" data-report="문의" data-mail>이메일 보내기</a></span></p>
-    <p><a href="/pharmacy">지역별 약국 영업시간 (일요일·공휴일·심야)</a> · <a href="/holiday">설 연휴 문 여는 약국·병원</a> · <a href="/travel">해외용 영문 약 카드</a> · <a href="/privacy">개인정보처리방침·이용 안내</a></p>
+    <p><a href="/pharmacy">지역별 약국 영업시간 (일요일·공휴일·심야)</a> · <a href="/guide">약·병원 가이드</a> · <a href="/holiday">설 연휴 문 여는 약국·병원</a> · <a href="/travel">해외용 영문 약 카드</a> · <a href="/privacy">개인정보처리방침·이용 안내</a></p>
     <p>약 정보: 식품의약품안전처 의약품 제품 허가정보·의약품개요정보(e약은요). 약국 정보: 국립중앙의료원 전국 약국 정보. 공공데이터포털(data.go.kr) 제공.</p>
     <p>약국 재고는 공개된 정보가 없어서 보여드리지 않아요. 영업시간은 등록된 정보 기준이라 공휴일이나 임시 휴무와 다를 수 있으니 전화로 확인해 주세요.</p>
     <p>이 사이트는 정보 안내만 하며 약을 팔지 않습니다. 복용은 반드시 약사나 의사와 상담하세요.</p>
