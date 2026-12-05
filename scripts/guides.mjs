@@ -45,7 +45,7 @@ for (const g of GUIDES) {
 <nav class="crumb"><a href="/">약 검색</a> › <a href="/guide">가이드</a> › ${esc(g.h1)}</nav>
 <article class="art">
 <h1>${esc(g.h1)}</h1>
-<p class="meta">처음 쓴 날 ${ymd(g.date)} · 마지막 확인 ${ymd(g.updated)} · 공식 자료 ${g.sources.length}곳 참고</p>
+<p class="meta">처음 쓴 날 ${ymd(g.date)} · 마지막 확인 ${ymd(g.updated)} · 공식 자료 ${g.sources.length}곳 참고 · <a href="/about">작성 기준</a></p>
 <p class="sub" style="font-size:17px;margin-top:12px">${g.lead}</p>
 <div class="tools">${g.tools.map(([t, h], i) => `<a class="btn${i === 0 ? ' red' : ''}" href="${esc(h)}">${esc(t)}</a>`).join('')}</div>
 ${withFigs(g)}
@@ -76,3 +76,14 @@ const idx = `${CSS}
 out('guide/index.html', page({ title: '약·병원 가이드 — 공휴일 약국, 아이 응급실, 감기약 성분 겹침 | 이 약, 어디 있지?', desc: '공휴일 문 여는 약국 찾는 법, 밤에 아이 아플 때 응급실과 달빛어린이병원 고르는 법, 감기약 성분 겹침까지 공식 자료로 정리한 가이드예요.', path: '/guide', body: idx,
   jsonld: [itemListLd('약·병원 가이드', GUIDES.map(x => ({ name: x.h1, url: SITE + '/guide/' + x.slug }))), crumbLd([['홈', '/'], ['가이드', '/guide']])] }));
 console.log('ok guide/index');
+
+// 홈 화면 '최신 가이드' 칸 (index.html 의 <!--guides:start-->…<!--guides:end--> 사이를 새로 씀)
+{
+  const f = new URL('../index.html', import.meta.url);
+  const home = fs.readFileSync(f, 'utf8');
+  const latest = [...GUIDES].sort((a, b) => (b.date + b.updated).localeCompare(a.date + a.updated)).slice(0, 4);
+  const block = `<!--guides:start--><section aria-labelledby="h-guide" style="margin-top:28px"><h2 id="h-guide">최신 가이드 <small><a href="/guide">전체 보기 →</a></small></h2>
+<ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">${latest.map(g => `<li><a href="/guide/${g.slug}" style="display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none"><b style="display:block">${esc(g.h1)}</b><small style="color:var(--mute)">${esc(g.desc.slice(0, 60))}…</small></a></li>`).join('')}</ul></section><!--guides:end-->`;
+  const next = home.replace(/<!--guides:start-->[\s\S]*?<!--guides:end-->/, block);
+  if (next !== home) { fs.writeFileSync(f, next); console.log('ok index.html 최신 가이드'); }
+}

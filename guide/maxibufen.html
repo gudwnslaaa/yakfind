@@ -67,7 +67,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;margin-
 <nav class="crumb"><a href="/">약 검색</a> › <a href="/guide">가이드</a> › 맥시부펜, 이름은 같아도 성분이 달라요</nav>
 <article class="art">
 <h1>맥시부펜, 이름은 같아도 성분이 달라요</h1>
-<p class="meta">처음 쓴 날 2026년 12월 2일 · 마지막 확인 2026년 12월 2일 · 공식 자료 5곳 참고</p>
+<p class="meta">처음 쓴 날 2026년 12월 2일 · 마지막 확인 2026년 12월 2일 · 공식 자료 5곳 참고 · <a href="/about">작성 기준</a></p>
 <p class="sub" style="font-size:17px;margin-top:12px">“맥시부펜”이라는 이름의 약은 여러 가지예요. 아이 해열제로 쓰는 <b>맥시부펜 시럽</b>과 어른 감기약인 <b>맥시부펜 노즈·콜드·코프</b>는 들어 있는 해열 성분부터 달라요.</p>
 <div class="tools"><a class="btn red" href="/fever">아이 해열제 교차복용·먹인 시간 기록</a><a class="btn" href="/drug/200608160">맥시부펜시럽 상세</a><a class="btn" href="/check">같이 먹어도 되나요?</a><a class="btn" href="/">지금 문 연 약국</a></div>
 
@@ -143,6 +143,7 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;margin-
 </article>
 <div class="box cta"><b>지금 필요한 걸 바로 찾기</b><div class="tools" style="margin-bottom:0"><a class="btn" href="/fever">아이 해열제 교차복용·먹인 시간 기록</a><a class="btn" href="/drug/200608160">맥시부펜시럽 상세</a><a class="btn" href="/check">같이 먹어도 되나요?</a><a class="btn" href="/">지금 문 연 약국</a></div></div>
 <h2>다른 가이드</h2><ul class="glist"><li><a href="/guide/flu-test-cost-timing"><b>독감 검사, 언제 받고 얼마나 들까요</b><small>의원급 독감 신속항원검사는 비급여라 병원마다 값이 달라요(평균 2만7천 원대, 중간값 3만 원 보도). 결과는 30분 안에 나…</small></a></li><li><a href="/guide/sore-throat-medicine"><b>목감기약, 성분별로 이렇게 달라요</b><small>목감기약은 삼키는 해열진통제, 녹여 먹는 트로키(플루르비프로펜·세틸피리디늄·암브록솔), 뿌리거나 헹구는 약(포비돈요오드·벤지다…</small></a></li><li><a href="/guide/tamiflu"><b>타미플루를 처방받았다면 꼭 알아야 할 것</b><small>독감 치료제 타미플루(오셀타미비르)는 의사 처방이 필요한 전문의약품이에요. 식약처가 안내한 소아·청소년 이상행동 주의, 최소 …</small></a></li><li><a href="/guide/public-night-pharmacy"><b>밤 10시 넘어 약이 필요하면: 공공심야약국</b><small>공공심야약국은 밤 10시부터 다음 날 새벽 1시까지 문을 열어 약을 팔고 처방약도 조제하는 약국이에요. 2024년 법제화, 전…</small></a></li><li><a href="/guide/holiday-pharmacy"><b>공휴일에 문 여는 약국, 이렇게 찾으세요</b><small>크리스마스·1월 1일·설날처럼 빨간 날 문 여는 약국을 찾는 방법 4가지. 휴일지킴이약국 날짜별 검색, 응급의료포털, 119·…</small></a></li><li><a href="/guide/child-er-vs-moonlight"><b>밤에 아이가 아플 때: 응급실일까, 달빛어린이병원일까</b><small>아이가 밤·주말에 아플 때 소아 응급실과 달빛어린이병원 중 어디로 가야 하는지, 바로 119가 필요한 신호, 경증 응급실 본인…</small></a></li><li><a href="/guide/cold-medicine-acetaminophen"><b>해열제와 종합감기약, 같이 먹어도 될까요?</b><small>타이레놀 같은 해열진통제와 종합감기약을 같이 먹으면 아세트아미노펜이 겹칠 수 있어요. 아세트아미노펜이 든 약 925개 이상, …</small></a></li></ul>
+
 <p style="margin-top:28px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" type="button" id="shareBtn">이 페이지 공유하기</button><button class="btn" type="button" data-report="">정보가 틀려요? 알려주기</button><span class="note" style="margin-left:4px">문의: <a href="#" data-report="문의" data-mail>이메일 보내기</a></span> <span class="note" id="shareMsg"></span></p>
 <script>{const b=document.getElementById('shareBtn'),m=document.getElementById('shareMsg');b.addEventListener('click',async()=>{const d={title:document.title,url:location.href};try{if(navigator.share){await navigator.share(d);return}await navigator.clipboard.writeText(location.href);m.textContent='주소를 복사했어요. 카톡에 붙여넣어 보내세요.'}catch(e){if(e&&e.name==='AbortError')return;m.textContent=location.href}})}</script>
 </div></main>
@@ -153,7 +154,7 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;row.hidden=false});
 if(!sa&&/iphone|ipad|ipod/i.test(navigator.userAgent)){row.hidden=false;btn.onclick=()=>{ios.hidden=!ios.hidden}}
 else btn.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>{});ev=null;row.hidden=true};}</script>
-  <p><a href="/">약 검색</a> · <a href="/er">가까운 응급실</a> · <a href="/scan">바코드로 약 찾기</a> · <a href="/mybox">우리 집 약 상자</a> · <a href="/moonlight">달빛어린이병원</a> · <a href="/clinic">문 연 병원</a> · <a href="/check">같이 먹어도 되나요?</a> · <a href="/pill">모양으로 약 찾기</a> · <a href="/pharmacy">지역별 약국 영업시간</a> · <a href="/convenience">편의점 상비약</a> · <a href="/symptom">증상별 약</a> · <a href="/ingredient">성분별 약</a> · <a href="/disposal">남은 약 버리는 법</a> · <a href="/recall">회수·판매중지 약</a> · <a href="/travel">해외용 영문 약 카드</a> · <a href="/holiday">설 연휴 문 여는 약국</a> · <a href="/privacy">개인정보처리방침</a></p>
+  <p><a href="/">약 검색</a> · <a href="/er">가까운 응급실</a> · <a href="/scan">바코드로 약 찾기</a> · <a href="/mybox">우리 집 약 상자</a> · <a href="/moonlight">달빛어린이병원</a> · <a href="/clinic">문 연 병원</a> · <a href="/guide">약·병원 가이드</a> · <a href="/about">소개·운영 원칙</a> · <a href="/check">같이 먹어도 되나요?</a> · <a href="/pill">모양으로 약 찾기</a> · <a href="/pharmacy">지역별 약국 영업시간</a> · <a href="/convenience">편의점 상비약</a> · <a href="/symptom">증상별 약</a> · <a href="/ingredient">성분별 약</a> · <a href="/disposal">남은 약 버리는 법</a> · <a href="/recall">회수·판매중지 약</a> · <a href="/travel">해외용 영문 약 카드</a> · <a href="/holiday">설 연휴 문 여는 약국</a> · <a href="/privacy">개인정보처리방침</a></p>
   <p>약 정보: 식품의약품안전처 의약품 제품 허가정보·의약품개요정보(e약은요). 약국 정보: 국립중앙의료원 전국 약국 정보. 공공데이터포털(data.go.kr) 제공.</p>
   <p>영업시간은 약국이 신고한 정보라 실제와 다를 수 있어요. 방문 전에 꼭 전화로 확인하세요. 이 사이트는 정보 안내만 하며 약을 팔지 않습니다. 복용은 약사나 의사와 상담하세요.</p>
 </div></footer>

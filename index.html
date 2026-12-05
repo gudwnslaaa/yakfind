@@ -236,6 +236,8 @@ select.sel{height:44px;border:1px solid var(--line);border-radius:12px;padding:0
       <div id="phs" class="list"><div class="empty">위치를 허용하거나 지역을 입력하면 약국 목록이 나와요.</div></div>
     </section>
   </div>
+  <div class="wrap"><!--guides:start--><section aria-labelledby="h-guide" style="margin-top:28px"><h2 id="h-guide">최신 가이드 <small><a href="/guide">전체 보기 →</a></small></h2>
+<ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px"><li><a href="/guide/flu-test-cost-timing" style="display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none"><b style="display:block">독감 검사, 언제 받고 얼마나 들까요</b><small style="color:var(--mute)">의원급 독감 신속항원검사는 비급여라 병원마다 값이 달라요(평균 2만7천 원대, 중간값 3만 원 보도). 결과…</small></a></li><li><a href="/guide/sore-throat-medicine" style="display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none"><b style="display:block">목감기약, 성분별로 이렇게 달라요</b><small style="color:var(--mute)">목감기약은 삼키는 해열진통제, 녹여 먹는 트로키(플루르비프로펜·세틸피리디늄·암브록솔), 뿌리거나 헹구는 약(…</small></a></li><li><a href="/guide/maxibufen" style="display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none"><b style="display:block">맥시부펜, 이름은 같아도 성분이 달라요</b><small style="color:var(--mute)">맥시부펜 시럽은 덱시부프로펜이지만, 맥시부펜 노즈·콜드·코프 연질캡슐은 이부프로펜이 든 감기약이에요. 성분 …</small></a></li><li><a href="/guide/tamiflu" style="display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none"><b style="display:block">타미플루를 처방받았다면 꼭 알아야 할 것</b><small style="color:var(--mute)">독감 치료제 타미플루(오셀타미비르)는 의사 처방이 필요한 전문의약품이에요. 식약처가 안내한 소아·청소년 이상…</small></a></li></ul></section><!--guides:end--></div>
 </main>
 
 <dialog class="lb" id="lb"><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
@@ -248,7 +250,7 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;row.hidden=fa
 if(!sa&&/iphone|ipad|ipod/i.test(navigator.userAgent)){row.hidden=false;btn.onclick=()=>{ios.hidden=!ios.hidden}}
 else btn.onclick=async()=>{if(!ev)return;ev.prompt();await ev.userChoice.catch(()=>{});ev=null;row.hidden=true};}</script>
     <p><button class="btn" type="button" data-report="">정보가 틀려요? 알려주기</button><span class="note" style="margin-left:4px">문의: <a href="#" data-report="문의" data-mail>이메일 보내기</a></span></p>
-    <p><a href="/pharmacy">지역별 약국 영업시간 (일요일·공휴일·심야)</a> · <a href="/guide">약·병원 가이드</a> · <a href="/holiday">설 연휴 문 여는 약국·병원</a> · <a href="/travel">해외용 영문 약 카드</a> · <a href="/privacy">개인정보처리방침·이용 안내</a></p>
+    <p><a href="/pharmacy">지역별 약국 영업시간 (일요일·공휴일·심야)</a> · <a href="/guide">약·병원 가이드</a> · <a href="/about">소개·운영 원칙</a> · <a href="/holiday">설 연휴 문 여는 약국·병원</a> · <a href="/travel">해외용 영문 약 카드</a> · <a href="/privacy">개인정보처리방침·이용 안내</a></p>
     <p>약 정보: 식품의약품안전처 의약품 제품 허가정보·의약품개요정보(e약은요). 약국 정보: 국립중앙의료원 전국 약국 정보. 공공데이터포털(data.go.kr) 제공.</p>
     <p>약국 재고는 공개된 정보가 없어서 보여드리지 않아요. 영업시간은 등록된 정보 기준이라 공휴일이나 임시 휴무와 다를 수 있으니 전화로 확인해 주세요.</p>
     <p>이 사이트는 정보 안내만 하며 약을 팔지 않습니다. 복용은 반드시 약사나 의사와 상담하세요.</p>

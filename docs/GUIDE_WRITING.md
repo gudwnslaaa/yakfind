@@ -9,9 +9,11 @@
 2. 네이버 검색량을 확인한다(keyword_research 도구가 있으면 사용). 월 검색량이 너무 적거나(약 300 미만) 경쟁이 "매우 높음"이면 다른 주제를 고른다.
 3. 사실 확인: 식약처·보건복지부·질병관리청·지자체·대한약사회 등 공식 자료나 그것을 인용한 언론 기사로만 쓴다. 날짜·숫자는 두 곳 이상에서 확인한다. 확인 못 한 내용은 쓰지 않는다.
    - 이 사이트의 공공데이터(약 성분 수, 달빛어린이병원 수 등)를 직접 세어 넣으면 다른 사이트에 없는 글이 된다. 세어 본 날짜를 적는다.
-4. `lib/_guides.js`의 `GUIDES` 맨 위에 새 항목을 추가한다(기존 항목 형식 그대로: slug, title, h1, desc, ogSub, date, updated, lead, tools, body, figs, faq, sources).
+4. `lib/_guides.js`의 `GUIDES` 맨 위에 새 항목을 추가한다(기존 항목 형식 그대로: slug, title, h1, desc, ogSub, on, ingr, date, updated, lead, tools, body, figs, faq, sources).
+   - `on`: 이 글을 '관련 가이드'로 보여 줄 사이트 페이지 주소 목록(예: '/fever', '/moonlight/*'). 2~6개.
+   - `ingr`: 이 글과 관련된 성분 한글 이름(예: '아세트아미노펜'). 그 성분이 든 약 상세 페이지 아래에 글이 자동으로 걸린다. 없으면 [].
 5. 그림을 1개 이상 넣는다(아래 '이미지 규칙').
-6. `node scripts/build.mjs` 로 만든다. `guide/<slug>.html`, `guide/og/<slug>.png`, `guide/index.html` 이 새로 생긴다.
+6. `node scripts/build.mjs` 로 만든다. `guide/<slug>.html`, `guide/og/<slug>.png`, `guide/index.html` 이 새로 생기고, 홈(`index.html`)의 '최신 가이드' 칸과 `on`에 적은 정적 페이지(.html)의 '관련 가이드' 상자도 함께 바뀐다(정상). 이 밖의 변경은 되돌린다.
 7. 확인: 만들어진 HTML에 `${`, `undefined`, `NaN` 이 없는지, 그림 SVG를 `rsvg-convert`로 PNG로 바꿔 직접 눈으로 본다.
 8. 커밋하고 main에 push 한다. Vercel이 자동 배포한다. 1~2분 뒤 https://yakfind.vercel.app/guide/<slug> 가 200인지 확인한다.
 9. `docs/guide-topics.md`에서 그 주제를 '올린 글'로 옮기고 날짜와 주소를 적는다(같은 커밋에 넣어도 됨).
