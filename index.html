@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<style>[hidden]{display:none!important}.rep{border:0;background:none;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 6px}.qbar{display:none}@media(max-width:760px){body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}.qbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.12)}.qbar a{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);text-decoration:none;font-size:12px;font-weight:600;min-height:52px;justify-content:center;border-radius:10px}.qbar a:active{background:var(--paper)}.qbar .q119{color:var(--red)}}html.big body{zoom:1.15}.fontbtn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;height:40px;padding:0 12px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;white-space:nowrap;min-width:48px}
+<style>[hidden]{display:none!important}.tools:not(.open) a.more{display:none!important}.nbgo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}.nbgo a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:6px;border-radius:12px;background:#fff;color:#111;text-decoration:none;font-weight:800;font-size:15px;line-height:1.3}.nbgo a.hot{background:#d1291f;color:#fff}.rep{border:0;background:none;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 6px}.qbar{display:none}@media(max-width:760px){body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}.qbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.12)}.qbar a{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;min-height:52px;justify-content:center;border-radius:10px}.qbar a:active{background:var(--paper)}.qbar .q119{color:var(--red)}}html.big body{zoom:1.15}.fontbtn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;height:40px;padding:0 12px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;white-space:nowrap;min-width:48px}
 /* VOICE: 동네 약국 카운터처럼 차분하고 친절하게, 할 일이 바로 보이게
    IDEA: 약 봉투 — 흰 종이 위에 빨간 '약' 글자, 이름·성분·약국을 차례로 적어 주는 봉투
    PICTURE: 맨 위 검색창 자체가 주인공, 아래로 봉투 같은 결과 카드
@@ -36,7 +36,7 @@
   --redbg:light-dark(#fdecea,#3a1f1d);--ok:light-dark(#1f6f45,#7fd3a3);--okbg:light-dark(#e6f4ec,#1d3327)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
 h1,h2,h3{font-family:"Gothic A1","Noto Sans KR",sans-serif;line-height:1.15;text-wrap:balance;margin:0}
 a{color:inherit}
 .band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
@@ -159,7 +159,7 @@ select.sel{height:44px;border:1px solid var(--line);border-radius:12px;padding:0
       <h1><a class="home" href="/">이 약, 어디 있지?</a></h1>
       <button type="button" class="fontbtn" data-font aria-pressed="false" aria-label="글씨 크게 보기" title="글씨 크게 보기">가+</button>
     </div>
-    <p class="lead">같은 성분 약, 지금 문 연 약국·병원을 바로 찾아요.</p>
+    <p class="lead">약 이름으로 같은 성분 약을 찾고, 지금 문 연 약국에 바로 전화해 보세요.</p>
     <form class="search" id="f" role="search">
       <label for="q" class="sr" hidden>약 이름</label>
       <input id="q" name="q" type="search" placeholder="예: 타이레놀, 게보린, 판콜" autocomplete="off" enterkeyhint="search" required minlength="2">
@@ -181,6 +181,8 @@ select.sel{height:44px;border:1px solid var(--line);border-radius:12px;padding:0
     <div id="mine"></div>
     <p class="hol" id="holBanner" hidden style="margin-top:16px"><b>설 연휴(2월 6일~9일)</b>에 문 여는 약국·병원 미리 확인하기 → <a href="/holiday">설 연휴 안내 보기</a></p>
     <script>{const n=new Date();if(n>=new Date('2027-01-05')&&n<new Date('2027-02-10T00:00:00+09:00'))document.getElementById('holBanner').hidden=false}</script>
+    <div id="nightBox" hidden style="margin:16px 0 0;padding:16px;border-radius:18px;background:#1f2937;color:#fff"><b id="nightMsg" style="font-size:18px;display:block">🌙 지금은 밤이에요</b><span style="opacity:.85;font-size:15px">닫은 곳이 많아요. 지금 열려 있는 곳부터 보세요.</span>
+    <p class="nbgo"><a href="#h-ph" id="nbPh" class="hot">지금 문 연<br>약국</a><a href="/er">가까운<br>응급실</a><a href="/moonlight">달빛<br>어린이병원</a></p></div>
     <div class="tgrp"><h2>지금 급해요 <small>밤·주말·휴일에도</small></h2>
     <nav class="tools urgent" aria-label="급할 때">
       <a class="er" href="/er"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><span class="tx"><b>가까운 응급실</b><span>실시간 남은 병상·직통 전화</span></span></a>
@@ -191,19 +193,19 @@ select.sel{height:44px;border:1px solid var(--line);border-radius:12px;padding:0
       <a href="/convenience"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span class="tx"><b>편의점 상비약</b><span>약국이 다 닫았을 때</span></span></a>
     </nav></div>
     <div class="tgrp"><h2>약 알아보기</h2>
-    <nav class="tools" aria-label="약 알아보기">
-      <a href="/mybox"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 10.5v6M9 13.5h6"/></svg></span><span class="tx"><b>우리 집 약 상자</b><span>가족별 약·사용기한 알림</span></span></a>
-      <a href="/scan"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></span><span class="tx"><b>바코드로 약 찾기</b><span>상자 찍으면 회수 여부까지</span></span></a>
+    <nav class="tools" aria-label="약 알아보기" id="moreTools">
+      <a href="/fever"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><span class="tx"><b>아이 해열제 교차복용</b><span>먹인 시간 기록·다음 시간</span></span></a>
       <a href="/check"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11.5 11 13.5 15 9.5"/><circle cx="12" cy="12" r="9"/></svg></span><span class="tx"><b>같이 먹어도 되나요?</b><span>약 2~5개 함께 먹어도 되는지</span></span></a>
       <a href="/pill"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></span><span class="tx"><b>이 알약 무슨 약?</b><span>글자·모양·색으로 찾기</span></span></a>
-      <a href="/symptom"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0Z"/><path d="M12 11v6"/></svg></span><span class="tx"><b>증상별 약</b><span>두통·감기·소화불량 등</span></span></a>
-      <a href="/ingredient"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7.5 15h9"/></svg></span><span class="tx"><b>성분별 약</b><span>같은 성분 든 약 전체</span></span></a>
-      <a href="/recall"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><span class="tx"><b>회수·판매중지 약</b><span>내 약이 회수 대상인지</span></span></a>
-      <a href="/fever"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></span><span class="tx"><b>아이 해열제 교차복용</b><span>먹인 시간 기록·다음 시간</span></span></a>
-      <a href="/travel"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="tx"><b>해외용 영문 약 카드</b><span>성분 영어 이름·반입 주의</span></span></a>
-      <a href="/disposal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><span class="tx"><b>남은 약 버리는 법</b><span>수거함·우체통·보관법</span></span></a>
       <a href="/guide"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><span class="tx"><b>약·병원 가이드</b><span>공휴일 약국·아이 응급실·감기약 겹침</span></span></a>
-    </nav></div>
+      <a class="more" href="/mybox"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M12 10.5v6M9 13.5h6"/></svg></span><span class="tx"><b>우리 집 약 상자</b><span>가족별 약·사용기한 알림</span></span></a>
+      <a class="more" href="/scan"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></span><span class="tx"><b>바코드로 약 찾기</b><span>상자 찍으면 회수 여부까지</span></span></a>
+      <a class="more" href="/symptom"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0Z"/><path d="M12 11v6"/></svg></span><span class="tx"><b>증상별 약</b><span>두통·감기·소화불량 등</span></span></a>
+      <a class="more" href="/ingredient"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7.5 15h9"/></svg></span><span class="tx"><b>성분별 약</b><span>같은 성분 든 약 전체</span></span></a>
+      <a class="more" href="/recall"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/></svg></span><span class="tx"><b>회수·판매중지 약</b><span>내 약이 회수 대상인지</span></span></a>
+      <a class="more" href="/travel"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="tx"><b>해외용 영문 약 카드</b><span>성분 영어 이름·반입 주의</span></span></a>
+      <a class="more" href="/disposal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><span class="tx"><b>남은 약 버리는 법</b><span>수거함·우체통·보관법</span></span></a>
+    </nav><p style="margin:10px 0 0"><button type="button" class="btn" id="moreBtn" aria-expanded="false" aria-controls="moreTools">기능 더 보기 (7) ▾</button></p></div>
   </div>
 </header>
 
@@ -236,7 +238,7 @@ select.sel{height:44px;border:1px solid var(--line);border-radius:12px;padding:0
       <div id="phs" class="list"><div class="empty">위치를 허용하거나 지역을 입력하면 약국 목록이 나와요.</div></div>
     </section>
   </div>
-  <div class="wrap"><!--guides:start--><section aria-labelledby="h-guide" style="margin-top:28px"><h2 id="h-guide">최신 가이드 <small><a href="/guide">전체 보기 →</a></small></h2>
+  <div class="wrap"><!--guides:start--><section aria-labelledby="h-guide" style="margin-top:28px"><h2 id="h-guide">최신 가이드 <small><a href="/guide" style="display:inline-block;padding:10px 4px">전체 보기 →</a></small></h2>
 <ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px"><li><a href="/guide/flu-test-cost-timing" style="display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none"><b style="display:block">독감 검사, 언제 받고 얼마나 들까요</b><small style="color:var(--mute)">의원급 독감 신속항원검사는 비급여라 병원마다 값이 달라요(평균 2만7천 원대, 중간값 3만 원 보도). 결과…</small></a></li><li><a href="/guide/sore-throat-medicine" style="display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none"><b style="display:block">목감기약, 성분별로 이렇게 달라요</b><small style="color:var(--mute)">목감기약은 삼키는 해열진통제, 녹여 먹는 트로키(플루르비프로펜·세틸피리디늄·암브록솔), 뿌리거나 헹구는 약(…</small></a></li><li><a href="/guide/maxibufen" style="display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none"><b style="display:block">맥시부펜, 이름은 같아도 성분이 달라요</b><small style="color:var(--mute)">맥시부펜 시럽은 덱시부프로펜이지만, 맥시부펜 노즈·콜드·코프 연질캡슐은 이부프로펜이 든 감기약이에요. 성분 …</small></a></li><li><a href="/guide/tamiflu" style="display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none"><b style="display:block">타미플루를 처방받았다면 꼭 알아야 할 것</b><small style="color:var(--mute)">독감 치료제 타미플루(오셀타미비르)는 의사 처방이 필요한 전문의약품이에요. 식약처가 안내한 소아·청소년 이상…</small></a></li></ul></section><!--guides:end--></div>
 </main>
 
@@ -591,5 +593,10 @@ const a = store.get('yak_area', null); if (a) { const old = {'광주광역시':'
 drawRecent();
 }
 </script>
+<script>{const n=new Date(),h=n.getHours(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
+const hol=(typeof HOLIDAYS!=='undefined'&&HOLIDAYS.has(k));const night=h>=21||h<8,off=n.getDay()===0||hol;
+if(night||off){const b=document.getElementById('nightBox');document.getElementById('nightMsg').textContent=night?'🌙 지금은 밤이에요':(hol?'오늘은 공휴일이에요':'오늘은 일요일이에요');b.hidden=false;
+document.getElementById('nbPh').addEventListener('click',e=>{e.preventDefault();document.getElementById('h-ph').scrollIntoView({behavior:'smooth',block:'start'});const g=document.getElementById('geo');if(g)g.click()})}
+const mb=document.getElementById('moreBtn'),mt=document.getElementById('moreTools');mb.addEventListener('click',()=>{const o=mt.classList.toggle('open');mb.setAttribute('aria-expanded',String(o));mb.textContent=o?'접기 ▴':'기능 더 보기 (7) ▾'});}</script>
 </body>
 </html>

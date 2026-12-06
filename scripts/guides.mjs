@@ -35,7 +35,8 @@ const out = (p, html) => fs.writeFileSync(new URL('../' + p, import.meta.url), h
 const CSS = `<style>.art h2{margin-top:28px}.art p,.art li{line-height:1.75}.art ul,.art ol{padding-left:22px}.meta{font-size:14px;color:var(--mute);margin:8px 0 0}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tbl{overflow-x:auto}.tbl table{border-collapse:collapse;width:100%;min-width:480px;font-size:15px}.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tbl th{background:var(--paper)}
 .glist{list-style:none;padding:0;margin:0;display:grid;gap:10px}.glist a{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-decoration:none}.glist b{display:block;font-size:17px}.glist small{color:var(--mute)}
-.fig{margin:20px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}.fig svg{display:block;width:100%;height:auto;color:var(--ink)}.fig figcaption{font-size:14px;color:var(--mute);margin-top:8px;text-align:center}</style>`;
+.fig{margin:20px 0;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}.fig svg{display:block;width:100%;height:auto;color:var(--ink)}.fig figcaption{font-size:14px;color:var(--mute);margin-top:8px;text-align:center}
+@media(max-width:600px){.fig>div{overflow-x:auto;-webkit-overflow-scrolling:touch}.fig svg{min-width:640px}.fig figcaption::before{content:'← 그림을 옆으로 밀어서 보세요 · ';font-weight:700}}</style>`;
 
 for (const g of GUIDES) {
   const path = '/guide/' + g.slug;
@@ -82,7 +83,7 @@ console.log('ok guide/index');
   const f = new URL('../index.html', import.meta.url);
   const home = fs.readFileSync(f, 'utf8');
   const latest = [...GUIDES].sort((a, b) => (b.date + b.updated).localeCompare(a.date + a.updated)).slice(0, 4);
-  const block = `<!--guides:start--><section aria-labelledby="h-guide" style="margin-top:28px"><h2 id="h-guide">최신 가이드 <small><a href="/guide">전체 보기 →</a></small></h2>
+  const block = `<!--guides:start--><section aria-labelledby="h-guide" style="margin-top:28px"><h2 id="h-guide">최신 가이드 <small><a href="/guide" style="display:inline-block;padding:10px 4px">전체 보기 →</a></small></h2>
 <ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px">${latest.map(g => `<li><a href="/guide/${g.slug}" style="display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none"><b style="display:block">${esc(g.h1)}</b><small style="color:var(--mute)">${esc(g.desc.slice(0, 60))}…</small></a></li>`).join('')}</ul></section><!--guides:end-->`;
   const next = home.replace(/<!--guides:start-->[\s\S]*?<!--guides:end-->/, block);
   if (next !== home) { fs.writeFileSync(f, next); console.log('ok index.html 최신 가이드'); }
