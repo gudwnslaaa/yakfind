@@ -57,7 +57,7 @@ $('#af').addEventListener('submit',async e=>{e.preventDefault();const q=$('#aq')
     const l=j.items.filter(x=>!/취소|취하/.test(x.CANCEL_NAME||'')&&!/수출용/.test(x.ITEM_NAME||'')).slice(0,10);
     $('#ares').innerHTML=l.length?l.map(x=>'<button type="button" class="addbtn" data-seq="'+esc(x.ITEM_SEQ)+'" data-name="'+esc(String(x.ITEM_NAME).replace(/\\(.*?\\)/g,'').trim())+'"><span>'+esc(x.ITEM_NAME)+'<br><small>'+esc(x.ENTP_NAME)+'</small></span><span>＋ 넣기</span></button>').join(''):'<p class="note">검색 결과가 없어요.</p>'}
   catch(er){$('#ares').innerHTML='<p class="note">'+esc(er.message||'오류가 났어요.')+'</p>'}});
-$('#ares').addEventListener('click',e=>{const b=e.target.closest('[data-seq]');if(!b)return;BOX.add({seq:b.dataset.seq,name:b.dataset.name,who:tab==='전체'?'나':tab,exp:''});$('#ares').innerHTML='<p class="note">넣었어요. 아래에서 사용기한을 입력해 주세요.</p>';$('#aq').value='';draw()});
+$('#ares').addEventListener('click',e=>{const b=e.target.closest('[data-seq]');if(!b)return;if(window.yakValue)setTimeout(window.yakValue,1200);BOX.add({seq:b.dataset.seq,name:b.dataset.name,who:tab==='전체'?'나':tab,exp:''});$('#ares').innerHTML='<p class="note">넣었어요. 아래에서 사용기한을 입력해 주세요.</p>';$('#aq').value='';draw()});
 /* 가족에게 약 목록 보내기: 서버 없이 주소(#) 안에 목록을 담아 보냄 — 받은 사람이 열면 '내 약 상자에 넣기' */
 const b64e=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
 const b64d=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
@@ -71,7 +71,7 @@ const alertBox=t=>{const m=$('#imp');m.innerHTML='<p style="margin:0">'+esc(t)+'
 (()=>{const m=location.hash.match(/^#share=([A-Za-z0-9_-]+)/);if(!m)return;let l=[];try{l=JSON.parse(b64d(m[1]))}catch(_){alertBox('받은 약 목록을 읽지 못했어요. 주소가 잘렸는지 확인해 주세요.');return}
   l=l.filter(x=>Array.isArray(x)&&/^\\d+$/.test(String(x[0]))).slice(0,40);if(!l.length)return;
   const box=$('#imp');box.innerHTML='<b>받은 약 목록 '+l.length+'개</b><ul style="margin:8px 0;padding-left:18px">'+l.map(x=>'<li>'+esc(x[1])+' <small class="note">'+esc(x[2])+(x[3]?' · 사용기한 '+esc(x[3]):'')+'</small></li>').join('')+'</ul><p class="note" style="margin:0 0 10px">이 목록은 서버에 저장되지 않고 이 기기에만 들어가요.</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><button class="btn red" type="button" id="impOk">내 약 상자에 모두 넣기</button><button class="btn" type="button" id="impNo">닫기</button></p>';box.hidden=false;
-  $('#impOk').addEventListener('click',()=>{l.forEach(x=>{BOX.addPerson(x[2]);BOX.add({seq:String(x[0]),name:String(x[1]).slice(0,60),who:String(x[2]||'나').slice(0,10),exp:/^\\d{4}-\\d{2}-\\d{2}$/.test(x[3])?x[3]:''})});box.innerHTML='<p style="margin:0">'+l.length+'개를 넣었어요 ✓</p>';history.replaceState(null,'','/mybox');draw()});
+  $('#impOk').addEventListener('click',()=>{l.forEach(x=>{BOX.addPerson(x[2]);BOX.add({seq:String(x[0]),name:String(x[1]).slice(0,60),who:String(x[2]||'나').slice(0,10),exp:/^\\d{4}-\\d{2}-\\d{2}$/.test(x[3])?x[3]:''})});box.innerHTML='<p style="margin:0">'+l.length+'개를 넣었어요 ✓</p>';history.replaceState(null,'','/mybox');draw();if(window.yakValue)setTimeout(window.yakValue,800)});
   $('#impNo').addEventListener('click',()=>{box.hidden=true;history.replaceState(null,'','/mybox')})})();
 draw();
 const seqs=[...new Set(BOX.get().map(x=>x.seq))];
