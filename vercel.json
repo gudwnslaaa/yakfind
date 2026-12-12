@@ -151,5 +151,11 @@
         }
       ]
     }
+  ],
+  "crons": [
+    {
+      "path": "/api/push?op=run",
+      "schedule": "0 0 * * *"
+    }
   ]
 }
