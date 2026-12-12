@@ -12,10 +12,11 @@ import er from '../lib/er.js';
 import clinic from '../lib/clinic.js';
 import recall from '../lib/recall.js';
 import sitemap from '../lib/sitemap.js';
+import status from '../lib/status.js';
 
 const ROUTES = {
   yak, 'drug-page': drugPage, 'region-page': regionPage, 'topic-page': topicPage, 'dur-check': durCheck,
-  'pill-index': pillIndex, pill, er, clinic, recall, sitemap,
+  'pill-index': pillIndex, pill, er, clinic, recall, sitemap, status,
   ping: (req, res) => { res.statusCode = 200; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.end('{"ok":true}'); },
 };
 

@@ -9,6 +9,10 @@
   },
   "rewrites": [
     {
+      "source": "/status",
+      "destination": "/api/status"
+    },
+    {
       "source": "/about",
       "destination": "/about.html"
     },
