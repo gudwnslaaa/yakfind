@@ -7,7 +7,8 @@ const body = `
 <p class="sub">집에 있는 약을 사람별로 저장해 두면 <b>사용기한이 지난 약</b>, <b>회수된 약</b>을 알려 드리고, 같이 먹어도 되는지도 바로 확인할 수 있어요.</p>
 <div id="alerts"></div>
 <div class="tabs" id="tabs" role="tablist" aria-label="사람별 보기"></div>
-<p style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><a class="btn red" href="/scan">📷 바코드로 약 넣기</a><button class="btn" id="addName" type="button">이름으로 약 넣기</button><button class="btn" id="chk" type="button" hidden>이 사람 약 같이 먹어도 되나요?</button></p>
+<p style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><a class="btn red" href="/scan">📷 바코드로 약 넣기</a><button class="btn" id="addName" type="button">이름으로 약 넣기</button><button class="btn" id="chk" type="button" hidden>이 사람 약 같이 먹어도 되나요?</button><button class="btn" id="shareBox" type="button">가족에게 약 목록 보내기</button></p>
+<div id="imp" class="box" hidden style="border-left:6px solid var(--red)"></div>
 <form id="af" class="box" hidden style="display:grid;gap:10px"><div style="display:flex;gap:8px"><input id="aq" type="search" placeholder="약 이름 (예: 타이레놀)" aria-label="약 이름" minlength="2" required style="flex:1;min-width:0;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)"><button class="btn ink" type="submit">찾기</button></div><div id="ares" class="list"></div></form>
 <ul class="list" id="items"></ul>
 <p class="note" style="margin-top:20px">약 상자는 <b>이 휴대폰(브라우저)에만</b> 저장돼요. 서버로 보내지 않아서 다른 기기에서는 보이지 않고, 브라우저 기록을 지우면 사라져요.</p>
@@ -57,6 +58,21 @@ $('#af').addEventListener('submit',async e=>{e.preventDefault();const q=$('#aq')
     $('#ares').innerHTML=l.length?l.map(x=>'<button type="button" class="addbtn" data-seq="'+esc(x.ITEM_SEQ)+'" data-name="'+esc(String(x.ITEM_NAME).replace(/\\(.*?\\)/g,'').trim())+'"><span>'+esc(x.ITEM_NAME)+'<br><small>'+esc(x.ENTP_NAME)+'</small></span><span>＋ 넣기</span></button>').join(''):'<p class="note">검색 결과가 없어요.</p>'}
   catch(er){$('#ares').innerHTML='<p class="note">'+esc(er.message||'오류가 났어요.')+'</p>'}});
 $('#ares').addEventListener('click',e=>{const b=e.target.closest('[data-seq]');if(!b)return;BOX.add({seq:b.dataset.seq,name:b.dataset.name,who:tab==='전체'?'나':tab,exp:''});$('#ares').innerHTML='<p class="note">넣었어요. 아래에서 사용기한을 입력해 주세요.</p>';$('#aq').value='';draw()});
+/* 가족에게 약 목록 보내기: 서버 없이 주소(#) 안에 목록을 담아 보냄 — 받은 사람이 열면 '내 약 상자에 넣기' */
+const b64e=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'');
+const b64d=t=>new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+$('#shareBox').addEventListener('click',async e=>{const l=BOX.get().filter(x=>tab==='전체'||x.who===tab).slice(0,40).map(x=>[x.seq,x.name,x.who||'나',x.exp||'']);
+  if(!l.length){alertBox('보낼 약이 없어요. 먼저 약을 넣어 주세요.');return}
+  const url=location.origin+'/mybox#share='+b64e(JSON.stringify(l));const who=tab==='전체'?'우리 집':tab;
+  const d={title:'약 목록',text:who+' 약 목록이에요 ('+l.length+'개). 열면 내 약 상자에 넣을 수 있어요.',url};
+  if(navigator.share){try{await navigator.share(d)}catch(_){}return}
+  try{await navigator.clipboard.writeText(d.text+' '+url);e.currentTarget.textContent='링크를 복사했어요 ✓'}catch(_){prompt('이 주소를 복사해서 보내세요',url)}});
+const alertBox=t=>{const m=$('#imp');m.innerHTML='<p style="margin:0">'+esc(t)+'</p>';m.hidden=false};
+(()=>{const m=location.hash.match(/^#share=([A-Za-z0-9_-]+)/);if(!m)return;let l=[];try{l=JSON.parse(b64d(m[1]))}catch(_){alertBox('받은 약 목록을 읽지 못했어요. 주소가 잘렸는지 확인해 주세요.');return}
+  l=l.filter(x=>Array.isArray(x)&&/^\\d+$/.test(String(x[0]))).slice(0,40);if(!l.length)return;
+  const box=$('#imp');box.innerHTML='<b>받은 약 목록 '+l.length+'개</b><ul style="margin:8px 0;padding-left:18px">'+l.map(x=>'<li>'+esc(x[1])+' <small class="note">'+esc(x[2])+(x[3]?' · 사용기한 '+esc(x[3]):'')+'</small></li>').join('')+'</ul><p class="note" style="margin:0 0 10px">이 목록은 서버에 저장되지 않고 이 기기에만 들어가요.</p><p style="display:flex;gap:8px;flex-wrap:wrap;margin:0"><button class="btn red" type="button" id="impOk">내 약 상자에 모두 넣기</button><button class="btn" type="button" id="impNo">닫기</button></p>';box.hidden=false;
+  $('#impOk').addEventListener('click',()=>{l.forEach(x=>{BOX.addPerson(x[2]);BOX.add({seq:String(x[0]),name:String(x[1]).slice(0,60),who:String(x[2]||'나').slice(0,10),exp:/^\\d{4}-\\d{2}-\\d{2}$/.test(x[3])?x[3]:''})});box.innerHTML='<p style="margin:0">'+l.length+'개를 넣었어요 ✓</p>';history.replaceState(null,'','/mybox');draw()});
+  $('#impNo').addEventListener('click',()=>{box.hidden=true;history.replaceState(null,'','/mybox')})})();
 draw();
 const seqs=[...new Set(BOX.get().map(x=>x.seq))];
 if(seqs.length)fetch('/api/recall?seqs='+seqs.join(',')).then(r=>r.json()).then(j=>{recalls=j.items||[];draw()}).catch(()=>{});

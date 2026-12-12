@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
-<style>[hidden]{display:none!important}.tools:not(.open) a.more{display:none!important}.nbgo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}.nbgo a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:6px;border-radius:12px;background:#fff;color:#111;text-decoration:none;font-weight:800;font-size:15px;line-height:1.3}.nbgo a.hot{background:#d1291f;color:#fff}.rep{border:0;background:none;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 6px}.qbar{display:none}@media(max-width:760px){body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}.qbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.12)}.qbar a{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;min-height:52px;justify-content:center;border-radius:10px}.qbar a:active{background:var(--paper)}.qbar .q119{color:var(--red)}}html.big body{zoom:1.15}.fontbtn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;height:40px;padding:0 12px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;white-space:nowrap;min-width:48px}
+<style>[hidden]{display:none!important}.tools:not(.open) a.more{display:none!important}.sug{position:relative;z-index:30;margin:6px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--bg);box-shadow:0 8px 24px rgba(0,0,0,.12);overflow:hidden}.sug button{display:flex;width:100%;align-items:center;gap:8px;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-size:17px;min-height:48px;padding:0 14px;cursor:pointer}.sug button:last-child{border-bottom:0}.sug button[aria-selected=true],.sug button:active{background:var(--paper)}.sug small{color:var(--mute);font-size:13px;margin-left:auto}.mic{flex:none;width:52px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}.mic.on{background:var(--red);color:#fff;border-color:var(--red)}a.chip{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}.dym{margin:12px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:600}.nbgo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}.nbgo a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:56px;padding:6px;border-radius:12px;background:#fff;color:#111;text-decoration:none;font-weight:800;font-size:15px;line-height:1.3}.nbgo a.hot{background:#d1291f;color:#fff}.rep{border:0;background:none;color:var(--mute);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:44px;padding:0 6px}.qbar{display:none}@media(max-width:760px){body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}.qbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.12)}.qbar a{display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;min-height:52px;justify-content:center;border-radius:10px}.qbar a:active{background:var(--paper)}.qbar .q119{color:var(--red)}}html.big body{zoom:1.15}.fontbtn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;height:40px;padding:0 12px;font:inherit;font-weight:800;font-size:17px;cursor:pointer;white-space:nowrap;min-width:48px}
 /* VOICE: 동네 약국 카운터처럼 차분하고 친절하게, 할 일이 바로 보이게
    IDEA: 약 봉투 — 흰 종이 위에 빨간 '약' 글자, 이름·성분·약국을 차례로 적어 주는 봉투
    PICTURE: 맨 위 검색창 자체가 주인공, 아래로 봉투 같은 결과 카드
@@ -164,10 +164,13 @@ select.sel{height:44px;border:1px solid var(--line);border-radius:12px;padding:0
       <label for="q" class="sr" hidden>약 이름</label>
       <input id="q" name="q" type="search" placeholder="예: 타이레놀, 게보린, 판콜" autocomplete="off" enterkeyhint="search" required minlength="2">
       <a class="camlink" href="/scan" aria-label="약 상자 바코드 찍어서 찾기" title="바코드로 찾기"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></a>
+      <button type="button" class="mic" id="mic" hidden aria-label="말로 약 이름 찾기" title="말로 찾기"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg></button>
       <button class="btn main" type="submit">찾기</button>
     </form>
+    <div id="sug" class="sug" role="listbox" aria-label="추천 약 이름" hidden></div>
     <p class="note" style="margin:8px 0 0">약 이름을 몰라도 돼요 — <a href="/scan">📷 상자 바코드 찍기</a> · <a href="/pill">알약 모양으로 찾기</a></p>
     <div class="recent" id="recent"></div>
+    <div class="recent" id="viewed"></div>
     <nav class="popular" aria-label="자주 찾는 약"><span>자주 찾는 약</span>
       <a href="/?q=%ED%83%80%EC%9D%B4%EB%A0%88%EB%86%80" data-q="타이레놀">타이레놀</a>
       <a href="/?q=%EA%B2%8C%EB%B3%B4%EB%A6%B0" data-q="게보린">게보린</a>
@@ -372,7 +375,7 @@ async function search(q) {
     const j = await api({action: 'drug', q});
     drugResults = j.items.filter(alive);
     $('#cnt').textContent = drugResults.length ? `${drugResults.length}개` : '';
-    if (!drugResults.length) { $('#drugs').innerHTML = '<div class="empty">검색 결과가 없어요. 띄어쓰기를 빼거나 제품명 일부만 넣어 보세요.</div>'; return; }
+    if (!drugResults.length) { $('#drugs').innerHTML = '<div class="empty">검색 결과가 없어요. 띄어쓰기를 빼거나 제품명 일부만 넣어 보세요.</div>' + (window.didYouMean ? window.didYouMean(q) : ''); return; }
     $('#drugs').innerHTML = drugResults.map((d, i) => `
       <button type="button" class="item" data-i="${i}">
         ${thumb(d)}<div style="flex:1"><b>${esc(nameOf(d))}</b><span>${esc(clean(d.ENTP_NAME))}${ingredients(d).length ? ' · ' + esc(ingredients(d).slice(0,3).map(x => koName(x) || x).join(', ')) + (ingredients(d).length > 3 ? ' 외' : '') : ''}</span></div>
@@ -593,6 +596,36 @@ const a = store.get('yak_area', null); if (a) { const old = {'광주광역시':'
 drawRecent();
 }
 </script>
+<script>{/* 검색 도우미: 자동완성·초성 검색(ㅌㅇㄹㄴ)·오타 교정·말로 찾기·최근 본 약 */
+const $=s=>document.querySelector(s),E=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ';
+const cho=s=>[...s].map(c=>{const k=c.charCodeAt(0)-44032;return k>=0&&k<11172?CHO[Math.floor(k/588)]:c}).join('');
+const isCho=s=>/^[ㄱ-ㅎ]+$/.test(s);
+const jamo=s=>[...s].map(c=>{const k=c.charCodeAt(0)-44032;if(k<0||k>=11172)return c;return String.fromCharCode(4352+Math.floor(k/588),4449+Math.floor(k%588/28))+(k%28?String.fromCharCode(4519+k%28):'')}).join('');
+const lev=(a,b)=>{const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
+let NAMES=null;const load=()=>NAMES?Promise.resolve(NAMES):fetch('/data/names.json').then(r=>r.json()).then(a=>NAMES=a.map(n=>({n,c:cho(n),j:jamo(n)}))).catch(()=>NAMES=[]);
+const match=q=>{q=q.replace(/\s/g,'');if(!q||!NAMES)return[];const c=isCho(q),o=[];for(const x of NAMES){let r=-1;if(c){r=x.c.startsWith(q)?0:x.c.includes(q)?1:-1}else{r=x.n.startsWith(q)?0:x.n.includes(q)?1:cho(x.n).startsWith(cho(q))&&q.length>=2&&cho(q)!==q?2:-1}if(r>=0)o.push([r,x.n.length,x.n])}return o.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).slice(0,6).map(x=>x[2])};
+window.didYouMean=q=>{if(!NAMES)return'';const t=q.replace(/\s/g,''),qj=jamo(t),lim=Math.max(2,Math.floor(qj.length/3));const c=NAMES.map(x=>[lev(qj,x.j),x.n]).filter(([d,n])=>d<=lim&&n!==t).sort((a,b)=>a[0]-b[0]).slice(0,3);return c.length?'<p class="dym">혹시 이 약을 찾으셨나요? '+c.map(([,n])=>'<button type="button" class="chip" data-fix="'+E(n)+'">'+E(n)+'</button>').join('')+'</p>':''};
+const q=$('#q'),sug=$('#sug');let sel=-1,cur=[];
+const go=n=>{q.value=n;hide();if(typeof search==='function')search(n)};
+const hide=()=>{sug.hidden=true;sel=-1;q.setAttribute('aria-expanded','false')};
+const draw=()=>{cur=match(q.value);if(!cur.length||document.activeElement!==q){hide();return}sug.innerHTML=cur.map((n,i)=>'<button type="button" role="option" aria-selected="'+(i===sel)+'" data-n="'+E(n)+'">'+E(n)+(isCho(q.value.trim())?'<small>초성</small>':'')+'</button>').join('');sug.hidden=false;q.setAttribute('aria-expanded','true')};
+q.setAttribute('aria-autocomplete','list');q.setAttribute('aria-controls','sug');
+q.addEventListener('focus',()=>load().then(draw));q.addEventListener('input',()=>{sel=-1;load().then(draw)});
+q.addEventListener('keydown',e=>{if(sug.hidden)return;if(e.key==='ArrowDown'){sel=Math.min(sel+1,cur.length-1);draw();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(sel-1,-1);draw();e.preventDefault()}else if(e.key==='Escape')hide();else if(e.key==='Enter'&&sel>=0){e.preventDefault();go(cur[sel])}});
+q.addEventListener('blur',()=>setTimeout(hide,200));
+sug.addEventListener('mousedown',e=>e.preventDefault());sug.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b)go(b.dataset.n)});
+/* 초성만 넣고 찾기를 누르면 가장 가까운 이름으로 바꿔서 찾기 */
+document.addEventListener('submit',e=>{if(e.target.id!=='f')return;const v=q.value.trim();if(isCho(v.replace(/\s/g,''))){const m=match(v);if(m.length)q.value=m[0]}hide()},true);
+$('#drugs').addEventListener('click',e=>{const b=e.target.closest('[data-fix]');if(b)go(b.dataset.fix)});
+/* 말로 찾기 (지원하는 브라우저에서만 보임) */
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition,mic=$('#mic');
+if(SR&&mic){mic.hidden=false;let r=null;mic.addEventListener('click',()=>{if(r){r.stop();return}r=new SR();r.lang='ko-KR';r.interimResults=false;r.maxAlternatives=1;mic.classList.add('on');q.placeholder='말씀해 주세요… (예: 타이레놀)';
+ r.onresult=ev=>{const t=String(ev.results[0][0].transcript||'').replace(/[.?!,]/g,'').replace(/\s*(찾아\s*줘|있어|있나요|주세요|약국)$/,'').trim();if(t.length>=2){load().then(()=>{const m=match(t);go(m.length&&m[0].replace(/\s/g,'')===t.replace(/\s/g,'')?m[0]:t)})}};
+ r.onend=()=>{mic.classList.remove('on');q.placeholder='예: 타이레놀, 게보린, 판콜';r=null};r.onerror=()=>{};try{r.start()}catch(e){r=null;mic.classList.remove('on')}})}
+/* 최근 본 약 (약 상세 페이지를 열 때 이 기기에 저장) */
+try{const v=(JSON.parse(localStorage.getItem('yak_viewed'))||[]).slice(0,4);if(v.length)$('#viewed').innerHTML='<span class="note" style="align-self:center;font-weight:600">최근 본 약</span>'+v.map(x=>'<a class="chip" href="/drug/'+E(x.seq)+'">'+E(String(x.name).slice(0,14))+'</a>').join('')}catch(e){}
+if('requestIdleCallback'in window)requestIdleCallback(()=>load());else setTimeout(load,1500);}</script>
 <script>{const n=new Date(),h=n.getHours(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
 const hol=(typeof HOLIDAYS!=='undefined'&&HOLIDAYS.has(k));const night=h>=21||h<8,off=n.getDay()===0||hol;
 if(night||off){const b=document.getElementById('nightBox');document.getElementById('nightMsg').textContent=night?'🌙 지금은 밤이에요':(hol?'오늘은 공휴일이에요':'오늘은 일요일이에요');b.hidden=false;
