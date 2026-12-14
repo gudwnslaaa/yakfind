@@ -23,6 +23,12 @@ const ROUTES = {
 };
 
 export default async function handler(req, res) {
+  // 토스 미니앱(intoss://yakfind, *.tossmini.com)에서도 같은 공공데이터 API를 읽을 수 있게 허용. 공개 정보라 * 로 열어 둠(캐시와도 안전)
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Max-Age', '86400');
+  if (req.method === 'OPTIONS') { res.statusCode = 204; return res.end(); }
   const q = req.query || {};
   const name = String(q.fn || new URL(req.url || '/', 'http://x').pathname.split('/')[2] || '');
   const run = Object.prototype.hasOwnProperty.call(ROUTES, name) ? ROUTES[name] : null;
