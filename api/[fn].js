@@ -15,6 +15,7 @@ import sitemap from '../lib/sitemap.js';
 import status from '../lib/status.js';
 import push from '../lib/push.js';
 import ics from '../lib/ics.js';
+import { withDeadline, failPage } from '../lib/_lib.js';
 
 const ROUTES = {
   yak, 'drug-page': drugPage, 'region-page': regionPage, 'topic-page': topicPage, 'dur-check': durCheck,
@@ -37,5 +38,18 @@ export default async function handler(req, res) {
     return res.end(JSON.stringify({ ok: false, error: '없는 주소예요.' }));
   }
   if (req.query) delete req.query.fn; // 각 처리 코드는 예전처럼 자기 쿼리만 보게
-  return run(req, res);
+  // 페이지 하나를 만드는 시간 제한 (함수 한도 60초보다 훨씬 짧게): 공공데이터 호출은 25초 안에서만,
+  // 그래도 28초까지 응답을 못 보냈으면 503 + Retry-After로 끝냄. 하루 한 번 도는 push만 55초.
+  const budget = name === 'push' ? 55000 : 25000;
+  const isPage = PAGES.has(name) || (name === 'clinic' && q.mode === 'page') || (name === 'recall' && q.view === 'page');
+  const guard = setTimeout(() => {
+    if (res.headersSent || res.writableEnded) return;
+    if (isPage) return failPage(res, '응답 시간 초과');
+    res.statusCode = 503; res.setHeader('Retry-After', '300'); res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.end(JSON.stringify({ ok: false, error: '응답 시간 초과' }));
+  }, budget + 3000);
+  try { return await withDeadline(budget, () => run(req, res)); }
+  finally { clearTimeout(guard); }
 }
+// HTML 페이지를 내는 처리 코드 (시간 초과 때 503 안내 페이지로)
+const PAGES = new Set(['drug-page', 'region-page', 'topic-page']);

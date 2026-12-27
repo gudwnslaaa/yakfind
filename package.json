@@ -1,5 +1,8 @@
 {
   "name": "yakfind",
   "private": true,
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@vercel/functions": "^4.0.8"
+  }
 }
