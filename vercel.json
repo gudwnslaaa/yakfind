@@ -73,6 +73,10 @@
       "destination": "/api/recall?view=page"
     },
     {
+      "source": "/shortage",
+      "destination": "/api/shortage?view=page"
+    },
+    {
       "source": "/er",
       "destination": "/er.html"
     },

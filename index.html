@@ -146,6 +146,11 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer p{margin:4px 0;max-width:80ch}
 @media(max-width:600px){.popular{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:-20px;padding-right:20px}.popular::-webkit-scrollbar{display:none}.popular>*{flex:none}.popular a,.popular .sym{border:1px solid var(--line);border-radius:999px;padding:6px 14px;text-decoration:none;min-height:40px;display:inline-flex;align-items:center}.popular span{font-weight:600;color:var(--ink)}}
 @media(max-width:900px){body:not(.searched) #sec-drug{display:none}}
+#sec-drug{scroll-margin-top:12px}
+/* 밤·휴일 배너에 이미 있는 3개는 '지금 급해요'에서 숨김 */
+body.night .urgent a:is(.er,#toPh,[href="/moonlight"]){display:none}body.night .urgent{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){body.night .urgent{grid-template-columns:repeat(2,minmax(0,1fr))}body.night .urgent a:last-child{grid-column:1/-1}}
+.same details.fold{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}.same details.fold summary small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
 select.sel{height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink);min-width:0}
 @media(max-width:600px){.brand h1{font-size:25px;white-space:nowrap}.brand .sign{width:44px;height:44px;font-size:26px}.search input{min-width:0;height:54px;font-size:17px}.btn.main{height:54px;padding:0 16px}.camlink{width:54px;height:54px}.area{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.area .btn{grid-column:1/-1}.pill{width:64px;height:64px}}
 </style>
@@ -169,6 +174,7 @@ select.sel{height:44px;border:1px solid var(--line);border-radius:12px;padding:0
     </form>
     <div id="sug" class="sug" role="listbox" aria-label="추천 약 이름" hidden></div>
     <p class="note" style="margin:8px 0 0">약 이름을 몰라도 돼요 — <a href="/scan">📷 상자 바코드 찍기</a> · <a href="/pill">알약 모양으로 찾기</a></p>
+    <div id="belowQ">
     <div class="recent" id="recent"></div>
     <div class="recent" id="viewed"></div>
     <nav class="popular" aria-label="자주 찾는 약"><span>자주 찾는 약</span>
@@ -209,6 +215,7 @@ select.sel{height:44px;border:1px solid var(--line);border-radius:12px;padding:0
       <a class="more" href="/travel"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></span><span class="tx"><b>해외용 영문 약 카드</b><span>성분 영어 이름·반입 주의</span></span></a>
       <a class="more" href="/disposal"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><span class="tx"><b>남은 약 버리는 법</b><span>수거함·우체통·보관법</span></span></a>
     </nav><p style="margin:10px 0 0"><button type="button" class="btn" id="moreBtn" aria-expanded="false" aria-controls="moreTools">기능 더 보기 (7) ▾</button></p></div>
+    </div>
   </div>
 </header>
 
@@ -241,6 +248,7 @@ select.sel{height:44px;border:1px solid var(--line);border-radius:12px;padding:0
       <div id="phs" class="list"><div class="empty">위치를 허용하거나 지역을 입력하면 약국 목록이 나와요.</div></div>
     </section>
   </div>
+  <div class="wrap" id="afterResults"></div>
   <div class="wrap"><!--guides:start--><section aria-labelledby="h-guide" style="margin-top:28px"><h2 id="h-guide">최신 가이드 <small><a href="/guide" style="display:inline-block;padding:10px 4px">전체 보기 →</a></small></h2>
 <ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px"><li><a href="/guide/norovirus-symptoms-medicine" style="display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none"><b style="display:block">노로바이러스 증상과 약: 지사제, 먹어도 될까요</b><small style="color:var(--mute)">올겨울 노로바이러스 환자가 지난해보다 38.6% 많고 10명 중 4명이 영유아예요. 증상이 나타나는 시간, …</small></a></li><li><a href="/guide/sunday-pediatric-clinic" style="display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none"><b style="display:block">일요일에 아이가 아프면: 여는 소아과 찾는 법</b><small style="color:var(--mute)">일요일에 진료하는 동네 소아과는 생각보다 적고, 그중 절반 넘게 오후 1~2시에 닫아요. 이 사이트 공공데이…</small></a></li><li><a href="/guide/baby-fever-medicine-champ" style="display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none"><b style="display:block">아기 해열제, 챔프 이름만 보고 고르지 마세요</b><small style="color:var(--mute)">아기 해열제는 이름보다 성분과 개월 수로 골라요. 챔프 시럽(아세트아미노펜·생후 4개월부터), 챔프 이부펜 …</small></a></li><li><a href="/guide/tamiflu-side-effects" style="display:block;border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-decoration:none"><b style="display:block">타미플루 부작용, 언제 병원에 다시 가야 하나요</b><small style="color:var(--mute)">타미플루(오셀타미비르)를 먹고 속이 울렁거리거나 토했을 때 어떻게 하고, 어떤 증상이면 처방한 병원에 다시 …</small></a></li></ul></section><!--guides:end--></div>
 </main>
@@ -347,7 +355,7 @@ function drawMine() {
 /* ---------- 증상으로 찾기 ---------- */
 document.querySelectorAll('.sym').forEach(b => b.addEventListener('click', () => symptom(b.dataset.s, b.textContent)));
 async function symptom(key, label) {
-  document.body.classList.add('searched');
+  toResults();
   document.querySelectorAll('.sym').forEach(b => b.classList.toggle('on', b.dataset.s === key));
   $('#detail').innerHTML = ''; current = null; drawScript();
   $('#h-drug').firstChild.textContent = `'${label}'에 쓰는 일반의약품 `;
@@ -360,7 +368,7 @@ async function symptom(key, label) {
     if (!list.length) { $('#drugs').innerHTML = '<div class="empty">해당하는 약을 찾지 못했어요.</div>'; return; }
     $('#drugs').innerHTML = `<p class="symnote">효능에 '${esc(key)}'이(가) 적힌 일반의약품이에요. 증상이 심하거나 오래가면 약사·의사와 상담하세요. <a href="/symptom/${encodeURIComponent(key)}">전체 목록 페이지로 보기 →</a></p>` + list.map(x => `
       <a class="item" style="text-decoration:none" href="/drug/${esc(x.ITEMSEQ)}">${thumb({ITEMIMAGE: x.ITEMIMAGE})}<div style="flex:1"><b>${esc(clean(x.ITEMNAME))}</b><span>${esc(clean(x.ENTPNAME))} · ${esc(clean(x.EFCYQESITM).slice(0, 60))}…</span></div><span class="tag otc">일반</span></a>`).join('');
-  } catch (e) { $('#drugs').innerHTML = `<div class="empty err">${esc(e.message)}</div>`; }
+  } catch (e) { $('#drugs').innerHTML = `<div class="empty err">${esc(e.message)}</div>`; } finally { toResults(true); }
 }
 
 function drawRecent() {
@@ -369,11 +377,27 @@ function drawRecent() {
 }
 $('#recent').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if (b) { $('#q').value = b.dataset.q; search(b.dataset.q); } });
 
+/* ---------- 검색 결과로 이동 ---------- */
+// 모바일에서 검색했을 때는 검색창 아래 카드 묶음을 결과 아래로 내려서, 결과가 검색창 바로 아래 오게 함
+const narrow = matchMedia('(max-width:900px)');
+function placeCards() {
+  const box = $('#belowQ'), down = narrow.matches && document.body.classList.contains('searched');
+  if (down) $('#afterResults').append(box); else document.querySelector('header .wrap').append(box);
+}
+narrow.addEventListener('change', placeCards);
+let moved = false; // 찾는 동안 사용자가 직접 움직였으면 다시 옮기지 않음
+for (const ev of ['wheel', 'touchmove', 'keydown']) addEventListener(ev, () => { moved = true; }, {passive: true});
+function toResults(again) {
+  if (again && moved) return;
+  if (!again) { moved = false; document.body.classList.add('searched'); placeCards(); if (document.activeElement === $('#q')) $('#q').blur(); }
+  $('#sec-drug').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+}
+
 /* ---------- 약 검색 ---------- */
 let drugResults = [];
 async function search(q) {
-  document.body.classList.add('searched');
   q = q.trim(); if (q.length < 2) return;
+  toResults();
   $('#h-drug').firstChild.textContent = '약 검색 결과 '; document.querySelectorAll('.sym').forEach(b => b.classList.remove('on'));
   try { history.replaceState(null, '', '/?q=' + encodeURIComponent(q)); } catch (e) {}
   document.title = `${q} 같은 성분 약·파는 약국 찾기 — 이 약 어디 있지?`;
@@ -389,9 +413,10 @@ async function search(q) {
         ${thumb(d)}<div style="flex:1"><b>${esc(nameOf(d))}</b><span>${esc(clean(d.ENTP_NAME))}${ingredients(d).length ? ' · ' + esc(ingredients(d).slice(0,3).map(x => koName(x) || x).join(', ')) + (ingredients(d).length > 3 ? ' 외' : '') : ''}</span></div>
         ${d.SPCLTY_PBLC ? `<span class="tag ${isRx(d) ? 'rx' : 'otc'}">${isRx(d) ? '전문' : '일반'}</span>` : ''}
       </button>`).join('');
-    if (drugResults.length === 1) select(0);
-  } catch (e) { $('#drugs').innerHTML = `<div class="empty err">${esc(e.message)}</div>`; }
+    if (drugResults.length === 1) select(0, true);
+  } catch (e) { $('#drugs').innerHTML = `<div class="empty err">${esc(e.message)}</div>`; } finally { toResults(true); }
 }
+window.search = search; // 자동완성·말로 찾기에서도 바로 검색되게
 document.addEventListener('click', e => {
   const z = e.target.closest('[data-zoom]');
   if (z) { $('#lbImg').src = z.dataset.zoom; $('#lbImg').alt = z.dataset.name + ' 사진'; $('#lbCap').textContent = z.dataset.name + ' · 아무 곳이나 누르면 닫혀요'; try { $('#lb').showModal(); } catch (er) { window.open(z.dataset.zoom, '_blank'); } return; }
@@ -403,7 +428,7 @@ $('#drugs').addEventListener('click', e => { const b = e.target.closest('[data-i
 function photoHtml(u, name) {
   return `<button type="button" class="photo" data-zoom="${esc(u)}" data-name="${esc(name)}" aria-label="${esc(name)} 사진 크게 보기"><img src="${esc(u)}" alt="${esc(name)} 낱알 사진" onerror="this.closest('#photo').innerHTML=''"></button><p class="cap">식약처 제공 낱알 사진 · 눌러서 크게 보기 · 포장이나 색은 실제와 다를 수 있어요</p>`;
 }
-async function select(i) {
+async function select(i, auto) {
   const d = drugResults[i]; current = d;
   document.querySelectorAll('#drugs .item').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
   const ing = ingredients(d);
@@ -421,7 +446,7 @@ async function select(i) {
   drawScript();
   if ($('#sameBtn')) $('#sameBtn').addEventListener('click', () => same(d));
   if ($('#starBtn')) $('#starBtn').addEventListener('click', e => { toggleMine(d); const on = isMine(d.ITEM_SEQ); e.currentTarget.classList.toggle('on', on); e.currentTarget.setAttribute('aria-pressed', on); e.currentTarget.textContent = on ? '★ 내 약에 저장됨' : '☆ 내 약에 저장'; });
-  if (window.innerWidth < 900) $('#env').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
+  if (!auto && window.innerWidth < 900) $('#env').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'});
   if (d.ITEM_SEQ) fetch('/api/recall?seqs=' + d.ITEM_SEQ).then(r => r.json()).then(j => {
     if (current !== d || !j.ok || !j.items.length) return;
     const el = document.createElement('div'); el.className = 'warn';
@@ -446,25 +471,26 @@ async function select(i) {
 
 /* ---------- 같은 성분 ---------- */
 async function same(d) {
-  const ing = ingredients(d); const box = $('#same');
+  const box = $('#same');
   box.innerHTML = '<p class="load note">같은 성분 제품 찾는 중</p>';
   try {
-    const qi = queryIngr(ing);
-    const j = await api({action: 'ingr', q: qi});
-    const partial = j.total > j.items.length;
-    const key = ingrSet(d);
-    const rows = j.items.filter(alive).filter(x => x.ITEM_SEQ !== d.ITEM_SEQ);
-    const exact = rows.filter(x => ingrSet(x) === key);
-    const mixed = rows.filter(x => !exact.includes(x));
-    const card = x => `<a class="item" style="text-decoration:none;cursor:pointer" href="/drug/${esc(x.ITEM_SEQ)}">${thumb(x)}<div style="flex:1"><b>${esc(nameOf(x))}</b><span>${esc(clean(x.ENTP_NAME))}</span></div>${x.SPCLTY_PBLC ? `<span class="tag ${isRx(x) ? 'rx' : 'otc'}">${isRx(x) ? '전문' : '일반'}</span>` : ''}</a>`;
-    let h = '';
-    h += `<p><b>성분 구성이 같은 제품 ${exact.length}개</b></p>`;
-    h += exact.length ? `<div class="list">${exact.slice(0, 30).map(card).join('')}</div>` : '<p class="note">성분 구성이 똑같은 다른 제품을 찾지 못했어요.</p>';
-    if (mixed.length) h += `<details><summary>${esc(koName(qi) || qi)} 성분이 들어간 다른 제품(복합제 등) ${mixed.length}개</summary><div class="list" style="margin-top:8px">${mixed.slice(0, 40).map(card).join('')}</div></details>`;
-    if (partial) h += `<p class="note">이 성분이 들어간 제품이 ${j.total}개나 돼서 그중 ${j.items.length}개 안에서 찾았어요.</p>`;
-    h += '<p class="note">성분이 같아도 함량이나 제형(정·캡슐·시럽)이 다를 수 있어요. 바꿔 사기 전에 약사에게 꼭 확인하세요.</p>';
+    const r = await fetch('/api/same?seq=' + encodeURIComponent(d.ITEM_SEQ));
+    let j; try { j = await r.json(); } catch (e) { throw new Error('서버 응답을 읽지 못했어요.'); }
+    if (!j.ok) throw new Error(j.error || '오류가 났어요.');
+    if (current !== d) return;
+    const card = x => `<a class="item" style="text-decoration:none;cursor:pointer" href="/drug/${esc(x.seq)}">${thumb({ITEMIMAGE: x.img})}<div style="flex:1"><b>${esc(x.name)}</b><span>${esc([x.entp, x.form, x.dose].filter(Boolean).join(' · '))}</span></div><span class="tag ${x.rx ? 'rx' : 'otc'}">${x.rx ? '전문' : '일반'}</span></a>`;
+    const list = (l, n) => `<div class="list" style="margin-top:8px">${l.slice(0, n).map(card).join('')}</div>${l.length > n ? `<p class="note">${l.length}개 중 ${n}개만 보여 드려요.</p>` : ''}`;
+    const fold = (title, sub, l) => l.length ? `<details class="fold"><summary>${title} ${l.length}개<small>${esc(sub)}</small></summary>${list(l, 40)}</details>` : '';
+    let h = `<p style="margin:0"><b>${esc(j.text.same)} ${j.same.length}개</b></p>`;
+    h += j.same.length ? `<p class="note" style="margin-top:4px">${esc(j.text.sameNote)}</p>${list(j.same, 30)}` : '<p class="note">함량과 제형까지 같은 제품은 찾지 못했어요.</p>';
+    h += fold('함량이 다른 제품', j.text.dose + '. ' + j.text.doseSub, j.dose);
+    h += fold('제형이 다른 제품', j.text.other, j.other);
+    if (j.mixed.length) h += `<details class="fold"><summary>${esc(j.ingr)} 성분이 들어간 다른 제품(복합제 등) ${j.mixedTotal}개<small>다른 성분도 함께 들어 있어요</small></summary>${list(j.mixed, 40)}</details>`;
+    if (j.inj) h += `<p class="note">병원에서 쓰는 주사제 ${j.inj}개</p>`;
+    if (j.total > j.looked) h += `<p class="note">이 성분이 들어간 제품이 ${j.total}개나 돼서 그중 ${j.looked}개 안에서 찾았어요.</p>`;
+    h += '<p class="note">자료: 식약처 의약품 허가정보. 제형은 제품 이름을 보고 나눴어요.</p>';
     box.innerHTML = h;
-  } catch (e) { box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  } catch (e) { if (current === d) box.innerHTML = `<p class="err">${esc(e.message)}</p>`; }
 }
 
 /* ---------- 전화 대본 ---------- */
@@ -497,6 +523,7 @@ const HOLIDAYS = new Set(['2026-12-25',
   '2027-01-01','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-03-01','2027-05-01','2027-05-03','2027-05-05','2027-05-13',
   '2027-06-06','2027-07-17','2027-07-19','2027-08-15','2027-08-16','2027-09-14','2027-09-15','2027-09-16','2027-10-03','2027-10-04',
   '2027-10-09','2027-10-11','2027-12-25','2027-12-27']);
+window.HOLIDAYS = HOLIDAYS; // 아래 밤·휴일 배너에서 씀
 const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 const isHoliday = () => HOLIDAYS.has(ymd(new Date()));
 // 1=월 … 7=일, 8=공휴일
@@ -656,7 +683,7 @@ try{const v=(JSON.parse(localStorage.getItem('yak_viewed'))||[]).slice(0,4);if(v
 if('requestIdleCallback'in window)requestIdleCallback(()=>load());else setTimeout(load,1500);}</script>
 <script>{const n=new Date(),h=n.getHours(),k=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
 const hol=(typeof HOLIDAYS!=='undefined'&&HOLIDAYS.has(k));const night=h>=21||h<8,off=n.getDay()===0||hol;
-if(night||off){const b=document.getElementById('nightBox');document.getElementById('nightMsg').textContent=night?'🌙 지금은 밤이에요':(hol?'오늘은 공휴일이에요':'오늘은 일요일이에요');b.hidden=false;
+if(night||off){const b=document.getElementById('nightBox');document.getElementById('nightMsg').textContent=night?'🌙 지금은 밤이에요':(hol?'오늘은 공휴일이에요':'오늘은 일요일이에요');b.hidden=false;document.body.classList.add('night');
 document.getElementById('nbPh').addEventListener('click',e=>{e.preventDefault();document.getElementById('h-ph').scrollIntoView({behavior:'smooth',block:'start'});const g=document.getElementById('geo');if(g)g.click()})}
 const mb=document.getElementById('moreBtn'),mt=document.getElementById('moreTools');mb.addEventListener('click',()=>{const o=mt.classList.toggle('open');mb.setAttribute('aria-expanded',String(o));mb.textContent=o?'접기 ▴':'기능 더 보기 (7) ▾'});}</script>
 </body>

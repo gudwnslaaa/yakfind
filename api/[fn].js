@@ -16,11 +16,13 @@ import status from '../lib/status.js';
 import push from '../lib/push.js';
 import ics from '../lib/ics.js';
 import warm from '../lib/warm.js';
+import same from '../lib/same.js';
+import shortage from '../lib/shortage.js';
 import { withDeadline, failPage } from '../lib/_lib.js';
 
 const ROUTES = {
   yak, 'drug-page': drugPage, 'region-page': regionPage, 'topic-page': topicPage, 'dur-check': durCheck,
-  'pill-index': pillIndex, pill, er, clinic, recall, sitemap, status, push, ics, warm,
+  'pill-index': pillIndex, pill, er, clinic, recall, sitemap, status, push, ics, warm, same, shortage,
   ping: (req, res) => { res.statusCode = 200; res.setHeader('Content-Type', 'application/json; charset=utf-8'); res.setHeader('Cache-Control', 'no-store'); res.end('{"ok":true}'); },
 };
 
@@ -42,7 +44,7 @@ export default async function handler(req, res) {
   // 페이지 하나를 만드는 시간 제한 (함수 한도 60초보다 훨씬 짧게): 공공데이터 호출은 25초 안에서만,
   // 그래도 28초까지 응답을 못 보냈으면 503 + Retry-After로 끝냄. 하루 한 번 도는 예약 작업(push, warm)만 55초.
   const budget = name === 'push' || name === 'warm' ? 55000 : 25000;
-  const isPage = PAGES.has(name) || (name === 'clinic' && q.mode === 'page') || (name === 'recall' && q.view === 'page');
+  const isPage = PAGES.has(name) || (name === 'clinic' && q.mode === 'page') || ((name === 'recall' || name === 'shortage') && q.view === 'page');
   const guard = setTimeout(() => {
     if (res.headersSent || res.writableEnded) return;
     if (isPage) return failPage(res, '응답 시간 초과');
