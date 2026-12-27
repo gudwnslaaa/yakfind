@@ -156,6 +156,46 @@
     {
       "path": "/api/push?op=run",
       "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/warm?part=0&of=10",
+      "schedule": "0 1 * * *"
+    },
+    {
+      "path": "/api/warm?part=1&of=10",
+      "schedule": "0 2 * * *"
+    },
+    {
+      "path": "/api/warm?part=2&of=10",
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/warm?part=3&of=10",
+      "schedule": "0 4 * * *"
+    },
+    {
+      "path": "/api/warm?part=4&of=10",
+      "schedule": "0 5 * * *"
+    },
+    {
+      "path": "/api/warm?part=5&of=10",
+      "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/warm?part=6&of=10",
+      "schedule": "0 7 * * *"
+    },
+    {
+      "path": "/api/warm?part=7&of=10",
+      "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/warm?part=8&of=10",
+      "schedule": "0 9 * * *"
+    },
+    {
+      "path": "/api/warm?part=9&of=10",
+      "schedule": "0 10 * * *"
     }
   ]
 }
