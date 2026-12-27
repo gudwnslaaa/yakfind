@@ -33,6 +33,9 @@ GitHub에 푸시하면 Vercel이 자동으로 다시 배포합니다.
 - `er.js` — 응급실 실시간 병상
 - `clinic.js` (+ `_clinic.js`, `_moonlight.js`) — 병·의원, 달빛어린이병원(/moonlight, /moonlight/지역)
 - `recall.js` (+ `_recall.js`, `_recall-page.js`) — 회수·판매중지(/recall)
+- `same.js` (+ `_same.js`) — 같은 성분 제품을 함량·제형으로 나누기 (홈과 약 페이지 공용)
+- `shortage.js` (+ `_shortage.js`) — 생산·수입·공급 중단 보고(/shortage). 공공데이터포털 15057899 활용신청이 필요하고, 승인 전에는 화면에 안 나옴
+- `warm.js` — 인기 약 페이지 미리 열기 (vercel.json의 crons)
 - `sitemap.js` — /sitemaps/*.xml
 
 **기타**
